@@ -1,3 +1,6 @@
+Nolbell Marmol
+2025-1226
+
 # Gastos Selenium: pruebas automatizadas
 
 Proyecto de la Tarea 4 (Pruebas Automatizadas con Selenium). Incluye una aplicación web de gastos personales hecha con Flask y SQLite, con login y CRUD, y sus pruebas automatizadas en Python con Selenium WebDriver y pytest.
@@ -45,3 +48,4 @@ Requiere Google Chrome instalado.
 
 - Reporte HTML: `reporte/reporte.html`
 - Capturas automáticas de cada escenario: carpeta `capturas/`
+
