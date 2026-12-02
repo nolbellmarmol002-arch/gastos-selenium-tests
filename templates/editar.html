@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar gasto</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f4f8; display: flex; justify-content: center; padding-top: 60px; }
+        .caja { background: white; padding: 30px; border-radius: 8px; width: 320px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+        input, select { width: 100%; padding: 8px; margin: 6px 0 14px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #2d6cdf; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .error { color: #c0392b; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="caja">
+        <h2>Editar gasto</h2>
+        {% if error %}<div class="error" id="mensaje-error">{{ error }}</div>{% endif %}
+        <form method="POST">
+            <label>Descripción</label>
+            <input type="text" id="descripcion" name="descripcion" value="{{ gasto['descripcion'] }}">
+            <label>Monto</label>
+            <input type="text" id="monto" name="monto" value="{{ gasto['monto'] }}">
+            <label>Categoría</label>
+            <select id="categoria" name="categoria">
+                {% for c in ["Comida", "Transporte", "Servicios", "Ocio"] %}
+                <option value="{{ c }}" {% if gasto['categoria'] == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+            <label>Fecha</label>
+            <input type="date" id="fecha" name="fecha" value="{{ gasto['fecha'] }}">
+            <button type="submit" id="btn-guardar">Guardar cambios</button>
+        </form>
+        <p><a href="/gastos">Volver</a></p>
+    </div>
+</body>
+</html>

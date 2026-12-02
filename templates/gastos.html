@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Gastos</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f4f8; margin: 0; padding: 20px; }
+        .contenedor { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+        .barra { display: flex; justify-content: space-between; align-items: center; }
+        form.nuevo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
+        input, select { padding: 8px; }
+        button { padding: 8px 14px; background: #2d6cdf; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button.rojo { background: #c0392b; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+        .error { color: #c0392b; margin-bottom: 10px; }
+        a { color: #2d6cdf; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="barra">
+            <h2>Mis Gastos</h2>
+            <a href="/logout" id="btn-logout">Cerrar sesión</a>
+        </div>
+
+        {% if error %}<div class="error" id="mensaje-error">{{ error }}</div>{% endif %}
+
+        <form method="POST" class="nuevo">
+            <input type="text" id="descripcion" name="descripcion" placeholder="Descripción">
+            <input type="text" id="monto" name="monto" placeholder="Monto">
+            <select id="categoria" name="categoria">
+                <option value="Comida">Comida</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Servicios">Servicios</option>
+                <option value="Ocio">Ocio</option>
+            </select>
+            <input type="date" id="fecha" name="fecha">
+            <button type="submit" id="btn-agregar">Agregar gasto</button>
+        </form>
+
+        <table id="tabla-gastos">
+            <thead>
+                <tr><th>Descripción</th><th>Monto</th><th>Categoría</th><th>Fecha</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+                {% for g in gastos %}
+                <tr>
+                    <td class="desc">{{ g["descripcion"] }}</td>
+                    <td class="monto">{{ g["monto"] }}</td>
+                    <td>{{ g["categoria"] }}</td>
+                    <td>{{ g["fecha"] }}</td>
+                    <td>
+                        <a href="/gastos/editar/{{ g['id'] }}" class="btn-editar">Editar</a>
+                        <form method="POST" action="/gastos/eliminar/{{ g['id'] }}" style="display:inline">
+                            <button type="submit" class="rojo btn-eliminar">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
